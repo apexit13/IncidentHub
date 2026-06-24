@@ -20,8 +20,8 @@ public class GetUserByIdQueryHandler(
             logger.LogDebug("Fetching user {UserId} from Auth0", request.UserId);
 
             var domain = configuration["Auth0:Domain"];
-            var clientId = configuration["Auth0:ClientId"];
-            var clientSecret = configuration["Auth0:ClientSecret"];
+            var clientId = configuration["Auth0:ManagementApiClientId"];
+            var clientSecret = configuration["Auth0:ManagementApiClientSecret"];
 
             // Validate required configuration
             if (string.IsNullOrEmpty(domain) ||

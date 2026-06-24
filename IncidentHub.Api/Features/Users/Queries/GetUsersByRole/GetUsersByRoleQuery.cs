@@ -20,15 +20,15 @@ public class GetUsersByRoleQueryHandler(
             logger.LogDebug("Fetching users from Auth0 with role {Role}", request.Role);
 
             var domain = configuration["Auth0:Domain"];
-            var clientId = configuration["Auth0:ClientId"];
-            var clientSecret = configuration["Auth0:ClientSecret"];
+            var clientId = configuration["Auth0:ManagementApiClientId"];
+            var clientSecret = configuration["Auth0:ManagementApiClientSecret"];
 
             // Validate required configuration
             if (string.IsNullOrEmpty(domain) ||
                 string.IsNullOrEmpty(clientId) ||
                 string.IsNullOrEmpty(clientSecret))
             {
-                throw new Exception($"Auth0 Missing - Domain: {domain ?? "NULL"}, ClientId: {clientId ?? "NULL"}, ClientSecret: {"DummySecret" ?? "NULL"}");
+                throw new Exception($"Auth0 Missing - Domain: {domain ?? "NULL"}, ClientId: {clientId ?? "NULL"}, ManagementApiClientSecret: {"DummySecret" ?? "NULL"}");
             }
 
             // Get management API token
