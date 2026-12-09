@@ -372,26 +372,6 @@ dotnet test IncidentHub.Test --collect:"XPlat Code Coverage"
 # Run specific category
 dotnet test IncidentHub.Test --filter "Category=Unit"
 ```
-### Test Architecture
-
-- **xUnit** as the testing framework
-- **Moq** for mocking dependencies
-- **FluentAssertions** for readable assertions
-- **Entity Framework Core In-Memory** for fast database tests
-- **TestUserMiddleware** integration for authorization testing
-
-### Running Tests
-
-```bash
-# Run all tests
-dotnet test IncidentHub.Test
-
-# Run with code coverage
-dotnet test IncidentHub.Test --collect:"XPlat Code Coverage"
-
-# Run specific category
-dotnet test IncidentHub.Test --filter "Category=Unit"
-```
 
 ## License
 
