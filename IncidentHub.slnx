@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="IncidentHub.Api/IncidentHub.Api.csproj" />
   <Project Path="IncidentHub.Test/IncidentHub.Tests.csproj" />
 </Solution>
