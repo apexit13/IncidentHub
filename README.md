@@ -175,6 +175,10 @@ Enable **RBAC** and **Add Permissions in the Access Token** in the API settings.
 
 Go to **Applications → Create Application** and select **Single Page Application**. Add `http://localhost:5173` to Allowed Callback URLs, Logout URLs, and Web Origins.
 
+#### Add metadata to the SPA Application
+
+In Applications → IncidentHub-Web SPA → Settings → Advanced Settings → Application Metadata, add a key 'app' with value 'incidenthub'
+
 #### Create roles and assign permissions
 
 | Role | Permissions |
@@ -219,6 +223,11 @@ exports.onExecutePostLogin = async (event, api) => {
       clientId: event.secrets.AUTH0_CLIENT_ID,
       clientSecret: event.secrets.AUTH0_CLIENT_SECRET,
     });
+
+    // Only run for IncidentHub's SPA
+    if (event.client.metadata?.app !== 'incidenthub') {
+      return;
+    }
 
     const permissions = await management.getUserPermissions({ 
       id: event.user.user_id 
